@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Cheng · 程师傅自己做的产品</title>
+<meta name="description" content="带娃家庭、学法语、省钱过日子——一个爸爸/法语老师自己做的产品：溜娃地图、家庭活动日历、涂色卡、儿童法语、数学游戏、Édito 法语点读、囤了没超市比价。">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fdf8f0;color:#33302a;line-height:1.6}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 18px 48px}
+  header{text-align:center;padding:18px 0 6px}
+  header .kicker{font-size:13px;letter-spacing:.25em;color:#b07d4f}
+  h1{font-size:30px;margin:8px 0 6px}
+  header p{color:#7a7264;font-size:15px}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:22px 0 6px;flex-wrap:wrap}
+  .tab{border:1px solid #e3c491;background:#fff;color:#96682e;border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer;font-family:inherit}
+  .tab.on{background:#96682e;color:#fff;border-color:#96682e}
+  .panel{display:none}
+  .panel.on{display:block}
+  .card{display:block;background:#fff;border:1px solid #efe3d0;border-radius:18px;padding:22px;margin:16px 0;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(160,120,60,.07)}
+  a.card:hover{border-color:#e3c491}
+  .tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:#f6ead6;color:#96682e;margin-bottom:8px}
+  .card h2{font-size:21px;margin-bottom:4px}
+  .card .when{color:#b07d4f;font-size:14px;margin-bottom:8px}
+  .card ul{list-style:none;font-size:15px;color:#55503f}
+  .card li{padding:2px 0 2px 18px;position:relative}
+  .card li::before{content:"·";position:absolute;left:4px;color:#b07d4f;font-weight:bold}
+  .go{margin-top:12px;font-weight:600;color:#96682e;word-break:break-all}
+  .rule{text-align:center;color:#b07d4f;margin:22px 0 4px;font-size:14px}
+  footer{text-align:center;color:#9a917e;font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">MASTER CHENG</div>
+    <h1>程师傅自己做的产品</h1>
+    <p>一个爸爸，也是法语老师。带娃、学法语、省钱过日子——<br>平时自己要用，就顺手做成了产品。</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab on" data-p="kids">👨‍👩‍👧 带娃家庭</button>
+    <button class="tab" data-p="french">🇫🇷 学法语</button>
+    <button class="tab" data-p="save">🧺 省钱过日子</button>
+  </div>
+
+  <section class="panel on" id="kids">
+    <a class="card" href="https://liuwa.vercel.app/">
+      <span class="tag">出门 · 大温</span><h2>本周去哪溜娃 🗺️</h2>
+      <div class="when">天晴了、娃在家待不住了，就打开它</div>
+      <ul><li>大温本周亲子活动一张地图看完，按城市、室内/户外、免费/收费筛</li>
+      <li>能筛「可推车」「可带宠物」，受限的写清限制在哪，不白跑</li>
+      <li>「最多人想去 / 最多人去过」排序，只限一天的单独列，一键加入日历</li>
+      <li>每周三更新、周五核查，中英双语，手机打开就能用</li></ul>
+      <div class="go">liuwa.vercel.app →</div>
+    </a>
+    <a class="card" href="https://lifecal-beta.vercel.app/">
+      <span class="tag">出门 · 日历订阅</span><h2>大温家庭活动日历 📅</h2>
+      <div class="when">怕错过报名开放，就把它订阅进日历</div>
+      <ul><li>大温六城学校和社区活动，选学校、年级和年龄，生成自己的日历</li>
+      <li>订阅到 Google / Apple 日历，注册开放和截止自己进日历</li>
+      <li>只收官方和公共机构活动，加连锁店免费儿童手工</li>
+      <li>Apple 日历提醒默认会响；Google 日历要在设置里开一次通知</li></ul>
+      <div class="go">lifecal-beta.vercel.app →</div>
+    </a>
+    <a class="card" href="https://color.flewrudy.pp.ua/">
+      <span class="tag">在家 · 涂色</span><h2>涂色卡 🎨</h2>
+      <div class="when">下雨天、做饭时、需要安静一会儿的时候</div>
+      <ul><li>就是涂色，没别的：41 张线稿，蜡笔、填色、橡皮、保存都有</li>
+      <li>还有她自己在学校涂过的，攒在作品馆里</li>
+      <li>卡片顺带标了法语词，能听一遍朗读，听多少算多少</li></ul>
+      <div class="go">color.flewrudy.pp.ua →</div>
+    </a>
+    <a class="card" href="https://kids.flewrudy.pp.ua/">
+      <span class="tag">在家 · 儿童法语</span><h2>儿童法语 🇫🇷</h2>
+      <div class="when">不另开新课，把学校学的翻一翻</div>
+      <ul><li>闪卡、点读绘本（点单词听发音）、法语歌和颜色歌、发音跟读</li>
+      <li>和涂色卡是同一批词，涂过就眼熟</li>
+      <li>打开先注册登录，邮箱或 Google 都行，AI Key 不填也能用</li></ul>
+      <div class="go">kids.flewrudy.pp.ua →</div>
+    </a>
+    <a class="card" href="math/">
+      <span class="tag">在家 · 数学</span><h2>一年级数学互动乐园 🔢</h2>
+      <div class="when">打印的数学做完，再玩一会儿这个</div>
+      <ul><li>人教版一年级上册第 1–4 单元，21 个小游戏：数一数、比多少、左右、5 以内加减、认图形</li>
+      <li>每个游戏 3 颗星、共 63 颗，答错能再试，还有中文朗读</li>
+      <li>星星存在自己手机里，不上传</li></ul>
+      <div class="go">打开数学乐园 →</div>
+    </a>
+    <div class="rule">🏠 家里装备 · 不是网站，是真家伙</div>
+    <div class="card">
+      <span class="tag">在家 · 投影</span><h2>Epson CO-FH02 投影仪 📽️</h2>
+      <div class="when">晚上把客厅变成小电影院</div>
+      <ul><li>1080p、3000 流明，娃看 Numberblocks 和汪汪队大屏离得远</li>
+      <li>周末全家投墙看电影</li></ul>
+    </div>
+    <div class="card">
+      <span class="tag">在家 · Switch</span><h2>Switch 上的 Brain 大脑训练 🧠</h2>
+      <div class="when">全家一起玩的那一样</div>
+      <ul><li>记忆、计算、反应小游戏，亲子对战，一局几分钟</li>
+      <li>屏幕时间给它留个固定额度，玩完就关</li></ul>
+    </div>
+    <a class="card" href="https://masterchengca.github.io/winter-break-kids/">
+      <span class="tag">专题</span><h2>寒假带娃我准备了什么 ❄️</h2>
+      <div class="when">上面几样，寒假怎么轮着来</div>
+      <div class="go">看寒假专题页 →</div>
+    </a>
+  </section>
+
+  <section class="panel" id="french">
+    <a class="card" href="https://french.flewrudy.pp.ua/">
+      <span class="tag">大朋友 · 点读</span><h2>Édito 法语点读 📖</h2>
+      <div class="when">跟着课本学，点哪读哪</div>
+      <ul><li>Édito A1 到 B2 全套，每册 12 单元，课本同步跟读点读</li>
+      <li>点读、译文、生词卡复习、学习笔记、原声录音都有</li>
+      <li>笔记和生词卡按账号隔离；打开先注册，申请试用</li></ul>
+      <div class="go">french.flewrudy.pp.ua →</div>
+    </a>
+    <div class="card">
+      <span class="tag">课堂 · 互动课件</span><h2>法语互动课件 🧑‍🏫</h2>
+      <div class="when">上课用的那一套</div>
+      <ul><li>配合 Édito 的互动课件：答题、讲解、师生分流，答案点击才显示</li>
+      <li>目前在课堂里用，还没单独开放</li></ul>
+    </div>
+    <a class="card" href="https://kids.flewrudy.pp.ua/">
+      <span class="tag">家长 · 带娃学</span><h2>儿童法语（家长版入口）👨‍👧</h2>
+      <div class="when">想带娃一起学法语的家长看这里</div>
+      <ul><li>闪卡、点读绘本、法语歌，和涂色卡同一批词</li>
+      <li>打开先注册登录</li></ul>
+      <div class="go">kids.flewrudy.pp.ua →</div>
+    </a>
+  </section>
+
+  <section class="panel" id="save">
+    <a class="card" href="https://smartflyer.top/">
+      <span class="tag">买菜 · 比价</span><h2>囤了没 · SmartFlyer 🧺</h2>
+      <div class="when">买菜之前，先查一下这周哪家在卖什么价</div>
+      <ul><li>加拿大超市传单价格整理：查本周在售，也看历史参考</li>
+      <li>管冰箱、省钱、少浪费——买之前先想想家里还有没有</li>
+      <li>不标「最便宜」，价格列出来，你自己判断</li></ul>
+      <div class="go">smartflyer.top →</div>
+    </a>
+    <div class="card">
+      <span class="tag">实验 · AI 当家</span><h2>300 刀，AI 选了啥 🤖</h2>
+      <div class="when">让 AI 按传单价格管一周伙食</div>
+      <ul><li>每周 300 刀预算，AI 按本周传单选菜、排菜单、记浪费</li>
+      <li>实验进行中，过程在小红书更新</li></ul>
+    </div>
+    <div class="card">
+      <span class="tag">试验中</span><h2>抠门程师傅 🧓</h2>
+      <div class="when">把传单数据接进你自己的 AI</div>
+      <ul><li>按家里几口人、住哪儿、爱吃什么，反过来用本周在卖的食材排饭</li>
+      <li>还在试验，没正式推出</li></ul>
+    </div>
+  </section>
+
+  <footer>实验室里还有一堆自用小工具，就不一一列了。<br>产品都是自己先用着，慢慢改。</footer>
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    document.getElementById(t.dataset.p).classList.add('on');
+    window.scrollTo(0,0);
+  });
+});
+var h=location.hash.replace('#','');
+if(['kids','french','save'].indexOf(h)>=0){document.querySelector('[data-p="'+h+'"]').click();}
+</script>
+</body>
+</html>
