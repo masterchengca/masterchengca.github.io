@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一年级数学互动乐园</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌈 一年级数学互动乐园</h1>
+    <p class="subtitle">人教版数学 一年级上册 · 纸质课本页码同步 + 互动闯关</p>
+    <div class="starbar">
+      <span class="pill">⭐ <span id="totalStars">0</span> / <span id="maxStars">69</span> 颗星</span>
+      <button class="btn small secondary" id="resetBtn" type="button">清空星星重来</button>
+    </div>
+    <p class="note">📖 <strong>推荐用法</strong>：按每个游戏标注的<strong>“课本第 X 页”</strong>翻开纸质教材，先看书指读/圈画，再玩对应游戏闯关！</p>
+  </header>
+
+  <main id="home"></main>
+
+  <section id="gameView" class="hidden">
+    <div class="game-head">
+      <button class="btn small secondary" id="backBtn" type="button">← 回首页</button>
+      <h2 id="gameTitle"></h2>
+      <button class="btn small" id="speakBtn" type="button">🔊 听题目</button>
+    </div>
+    <div id="bookGuide" class="book-guide"></div>
+    <div class="progress"><div id="progFill"></div></div>
+    <p style="text-align:center;font-size:18px;margin:4px 0"><span id="qLabel"></span> · 已答对 <span id="goodCount">0</span> 题</p>
+    <div class="qcard">
+      <div class="qtext" id="qText"></div>
+      <div class="scene" id="scene"></div>
+      <div class="answers" id="answers"></div>
+      <div id="extra"></div>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div style="text-align:center"><button class="btn hidden" id="nextBtn" type="button">下一题 →</button></div>
+    <div class="result hidden" id="result"></div>
+  </section>
+
+  <footer>
+    按课本做的：准备课 · 位置 · 5以内数的认识和加减法 · 认识图形（一）<br>
+    每个游戏 5 题，5 题全对拿 3 颗星，答对 4 题 2 颗，答对 3 题 1 颗。答错可以再试一次。
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

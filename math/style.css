@@ -1,0 +1,167 @@
+/* 一年级数学互动乐园 · 独立静态版 — 无外部依赖，系统字体 */
+* { box-sizing: border-box; }
+:root {
+  --bg: #FFF7E8; --card: #FFFFFF; --text: #2B2118; --muted: #7A6A5E;
+  --accent: #FF8A3D; --accent2: #2FA866; --blue: #2E86DE; --pink: #FFE3DE;
+  --border: #F0D9B5; --good: #1E9E4A; --bad: #C73E1D;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #241B12; --card: #33291D; --text: #FFF6E8; --muted: #D8C6B0; --border: #5A4632; }
+}
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 19px; line-height: 1.5; min-height: 100vh;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+header { text-align: center; padding: 12px 0 4px; }
+h1 { font-size: 32px; margin: 8px 0 4px; }
+.subtitle { color: var(--muted); font-size: 17px; margin: 0 0 10px; }
+.starbar {
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+  flex-wrap: wrap; font-size: 20px; font-weight: bold;
+}
+.starbar .pill { background: var(--card); border: 2px solid var(--border); border-radius: 999px; padding: 6px 14px; }
+.note { text-align: center; color: var(--muted); font-size: 15px; margin: 8px 0 16px; }
+button { font-family: inherit; cursor: pointer; }
+.btn {
+  display: inline-block; border: none; border-radius: 16px; padding: 14px 22px;
+  font-size: 20px; font-weight: bold; background: var(--accent); color: #fff;
+  min-height: 56px;
+}
+.btn.secondary { background: var(--card); color: var(--text); border: 2px solid var(--border); }
+.btn.small { font-size: 17px; padding: 10px 16px; min-height: 48px; }
+.unit { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 16px; margin: 16px 0; }
+.unit h2 { font-size: 24px; margin: 0 0 4px; }
+.unit p { color: var(--muted); margin: 0 0 12px; font-size: 16px; }
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .games { grid-template-columns: 1fr; } }
+.game-btn {
+  text-align: left; border-radius: 16px; padding: 14px;
+  min-height: 72px; font-size: 19px; font-weight: bold; line-height: 1.3;
+  /* 关键：答案/游戏按钮永远白底深色字，深色模式也不变浅 */
+  background: #FFFFFF; color: #2B2118; border: 2px solid #F0D9B5;
+}
+.game-btn small { display: block; font-weight: normal; font-size: 15px; color: #7A6A5E; margin-top: 4px; }
+.game-btn .stars { font-size: 18px; letter-spacing: 2px; }
+/* 游戏页 */
+.game-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+.game-head h2 { font-size: 26px; margin: 0; flex: 1; }
+.progress { height: 14px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 10px 0; }
+.progress > div { height: 100%; background: var(--accent2); width: 0%; }
+.qcard { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 20px; margin: 12px 0; text-align: center; }
+.qtext { font-size: 26px; font-weight: bold; margin: 6px 0 16px; }
+.scene { font-size: 52px; line-height: 1.4; letter-spacing: 6px; margin: 10px 0; word-break: break-word; }
+.scene .tap-item { display: inline-block; border: 3px solid var(--border); border-radius: 18px; padding: 6px 10px; margin: 6px; background: #FFF7E0; min-width: 72px; min-height: 72px; }
+.scene .tap-item.tapped { background: #D8F3DC; border-color: var(--good); }
+.scene .tap-item .num { display: block; font-size: 20px; color: #2B2118; font-weight: bold; }
+/* 关键：所有答案按钮固定白底 + 固定深色字，不随深浅主题变色 */
+.answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+@media (max-width: 520px) { .answers { grid-template-columns: 1fr; } }
+.answer {
+  background: #FFFFFF !important; color: #2B2118 !important;
+  border: 3px solid #E8C98F; border-radius: 18px; min-height: 88px;
+  font-size: 34px; font-weight: bold; padding: 10px;
+}
+.answer small { display: block; font-size: 18px; color: #7A6A5E; font-weight: normal; }
+.answer.correct { background: #D8F3DC !important; border-color: #1E9E4A; }
+.answer.wrong { background: #FFE3DE !important; border-color: #C73E1D; }
+.answer:disabled { opacity: 1; }
+.feedback { font-size: 24px; font-weight: bold; min-height: 36px; margin: 12px 0; text-align: center; }
+.feedback.good { color: #1E9E4A; }
+.feedback.bad { color: #C73E1D; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cell {
+  background: #FFFFFF; color: #2B2118; border: 3px solid #E8C98F; border-radius: 16px;
+  min-height: 84px; font-size: 36px; font-weight: bold;
+}
+.cell.hit { background: #D8F3DC; border-color: #1E9E4A; }
+.dirs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.dirs .answer { min-width: 76px; min-height: 64px; font-size: 28px; }
+.result { text-align: center; padding: 20px 0; }
+.result .big { font-size: 64px; }
+.hidden { display: none !important; }
+footer { text-align: center; color: var(--muted); font-size: 15px; margin-top: 24px; }
+
+/* 课本页码标签与纸质书伴读指引 */
+.page-badge {
+  display: inline-block; background: #FFF0D4; color: #9C5700;
+  border: 1px solid #F0C77A; border-radius: 8px; padding: 2px 8px;
+  font-size: 13px; font-weight: bold; margin-bottom: 4px;
+}
+.demo-badge {
+  display: inline-block; background: #FFE3DE; color: #C73E1D;
+  border: 1px solid #F5B5A8; border-radius: 8px; padding: 2px 8px;
+  font-size: 13px; font-weight: bold; margin-left: 6px;
+}
+.game-btn.demo-highlight {
+  border: 3px solid #FF8A3D; background: #FFFDF9;
+}
+.book-guide {
+  background: #FFF9EC; color: #2B2118; border: 2px dashed #E5B869;
+  border-radius: 16px; padding: 12px 16px; margin: 10px 0;
+  font-size: 16px; line-height: 1.5;
+}
+.book-guide-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; font-weight: bold; color: #8C4A00; margin-bottom: 4px;
+}
+.book-guide-tip { margin: 4px 0 0; color: #4A3828; }
+
+/* 课本 P21 分与合互动筐 & 分合式 */
+.baskets-wrap {
+  display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 12px 0;
+}
+.basket-box {
+  background: #FFF7E0; color: #2B2118; border: 3px solid #E8C98F;
+  border-radius: 18px; padding: 12px 16px; min-width: 155px; text-align: center;
+}
+.basket-box .b-title { font-size: 16px; color: #7A6A5E; font-weight: bold; }
+.basket-box .b-items { font-size: 40px; min-height: 56px; line-height: 1.3; margin: 6px 0; }
+.basket-box .b-count { font-size: 26px; font-weight: bold; color: #2B2118; }
+.bond-diagram {
+  display: inline-flex; flex-direction: column; align-items: center;
+  background: #FFFFFF; color: #2B2118; border: 2px solid #E8C98F;
+  border-radius: 16px; padding: 10px 24px; margin: 8px auto;
+}
+.bond-top {
+  font-size: 30px; font-weight: bold; border: 3px solid #FF8A3D;
+  border-radius: 10px; width: 48px; height: 48px; line-height: 42px; text-align: center;
+}
+.bond-legs { font-size: 24px; font-weight: bold; color: #7A6A5E; line-height: 1; margin: 2px 0; }
+.bond-bot { display: flex; gap: 28px; }
+.bond-bot span {
+  font-size: 28px; font-weight: bold; border: 3px solid #2FA866;
+  border-radius: 10px; width: 46px; height: 46px; line-height: 40px; text-align: center;
+  background: #F4FBF7;
+}
+
+/* 课本 P46-47 大括号与问号看图列式 */
+.brace-card {
+  background: #FFFFFF; color: #2B2118; border: 2px solid #E8C98F;
+  border-radius: 18px; padding: 14px; margin: 8px auto; max-width: 520px;
+}
+.brace-groups {
+  display: flex; justify-content: space-around; align-items: center; gap: 12px;
+}
+.brace-group {
+  flex: 1; background: #FFF9EC; border: 2px solid #F0D9B5; border-radius: 14px;
+  padding: 10px; min-height: 92px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.brace-group.mystery {
+  background: #FFE3DE; border: 3px dashed #C73E1D;
+}
+.brace-svg { width: 92%; height: 34px; display: block; margin: 4px auto 0; }
+.brace-total {
+  font-size: 28px; font-weight: bold; display: inline-block;
+  padding: 4px 18px; border-radius: 999px; margin-top: 2px;
+}
+.brace-total.mystery { background: #FFE3DE; color: #C73E1D; border: 3px dashed #C73E1D; }
+.brace-total.known { background: #D8F3DC; color: #1E9E4A; border: 2px solid #1E9E4A; }
+.step-tag {
+  display: inline-block; background: #2E86DE; color: #FFFFFF;
+  border-radius: 999px; padding: 3px 12px; font-size: 15px; font-weight: bold; margin-bottom: 6px;
+}
+
