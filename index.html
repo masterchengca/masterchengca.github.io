@@ -43,6 +43,7 @@
     <button class="tab on" data-p="kids">👨‍👩‍👧 带娃家庭</button>
     <button class="tab" data-p="french">🇫🇷 学法语</button>
     <button class="tab" data-p="save">🧺 省钱过日子</button>
+    <button class="tab" data-p="record">🗂️ 记录与关注</button>
   </div>
 
   <section class="panel on" id="kids">
@@ -87,6 +88,13 @@
       <li>每个游戏 3 颗星、共 63 颗，答错能再试，还有中文朗读</li>
       <li>星星存在自己手机里，不上传</li></ul>
       <div class="go">打开数学乐园 →</div>
+    </a>
+    <a class="card" href="https://github.com/masterchengca/ChinaTextbook">
+      <span class="tag">在家 · 教材</span><h2>中国课本 ChinaTextbook 📚</h2>
+      <div class="when">想找国内教材、打印练习的时候</div>
+      <ul><li>国内中小学教材电子版收集，fork 自 TapXWorld/ChinaTextbook，公开仓库</li>
+      <li>数学打印页这类练习，从这里找原版教材</li></ul>
+      <div class="go">github.com/masterchengca/ChinaTextbook →</div>
     </a>
     <div class="rule">🏠 家里装备 · 不是网站，是真家伙</div>
     <div class="card">
@@ -155,6 +163,18 @@
     </div>
   </section>
 
+  <section class="panel" id="record">
+    <a class="card" href="https://jacky-liang-canada.vercel.app/#overview">
+      <span class="tag">公共记录 · 每日更新</span><h2>加拿大官员对梁杰财发言汇总 🗂️</h2>
+      <div class="when">只记录事实与来源</div>
+      <ul><li>追踪梁杰财案进展，以及加拿大官员就此案的公开发言</li>
+      <li>每日检索主流媒体、官方记录（Hansard／参议院／各级政府）和官员公开账号后更新</li>
+      <li>含案件进展、官员发言，以及人物、高校、公司对比；「未检索到」只表示公开渠道暂未找到</li>
+      <li>中文页面可切换 English，免登录打开</li></ul>
+      <div class="go">jacky-liang-canada.vercel.app →</div>
+    </a>
+  </section>
+
   <footer>实验室里还有一堆自用小工具，就不一一列了。<br>产品都是自己先用着，慢慢改。</footer>
 </div>
 <script>
@@ -168,7 +188,7 @@ document.querySelectorAll('.tab').forEach(function(t){
   });
 });
 var h=location.hash.replace('#','');
-if(['kids','french','save'].indexOf(h)>=0){document.querySelector('[data-p="'+h+'"]').click();}
+if(['kids','french','save','record'].indexOf(h)>=0){document.querySelector('[data-p="'+h+'"]').click();}
 </script>
 </body>
 </html>
