@@ -13,11 +13,15 @@
   header .kicker{font-size:13px;letter-spacing:.25em;color:#b07d4f}
   h1{font-size:30px;margin:8px 0 6px}
   header p{color:#7a7264;font-size:15px}
-  .tabs{display:flex;gap:8px;justify-content:center;margin:22px 0 6px;flex-wrap:wrap}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:0;flex-wrap:wrap}
   .tab{border:1px solid #e3c491;background:#fff;color:#96682e;border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer;font-family:inherit}
   .tab.on{background:#96682e;color:#fff;border-color:#96682e}
-  .panel{display:none}
-  .panel.on{display:block}
+  .panel{display:block;scroll-margin-top:64px}
+  .sec-head{margin:34px 0 4px;text-align:left}
+  .sec-head h2{font-size:24px}
+  .sec-head p{color:#7a7264;font-size:14px}
+  .nav{position:sticky;top:0;z-index:10;background:rgba(253,248,240,.94);backdrop-filter:blur(6px);padding:10px 0}
+  .nav a{text-decoration:none}
   .card{display:block;background:#fff;border:1px solid #efe3d0;border-radius:18px;padding:22px;margin:16px 0;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(160,120,60,.07)}
   a.card:hover{border-color:#e3c491}
   .tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:#f6ead6;color:#96682e;margin-bottom:8px}
@@ -39,14 +43,15 @@
     <p>一个爸爸，也是法语老师。带娃、学法语、省钱过日子——<br>平时自己要用，就顺手做成了产品。</p>
   </header>
 
-  <div class="tabs">
-    <button class="tab on" data-p="kids">👨‍👩‍👧 带娃家庭</button>
-    <button class="tab" data-p="french">🇫🇷 学法语</button>
-    <button class="tab" data-p="save">🧺 省钱过日子</button>
-    <button class="tab" data-p="record">🗂️ 记录与关注</button>
-  </div>
+  <nav class="nav"><div class="tabs">
+    <a class="tab" href="#kids">👨‍👩‍👧 带娃家庭</a>
+    <a class="tab" href="#french">🇫🇷 学法语</a>
+    <a class="tab" href="#save">🧺 省钱过日子</a>
+    <a class="tab" href="#record">🗂️ 记录与关注</a>
+  </div></nav>
 
-  <section class="panel on" id="kids">
+  <section class="panel" id="kids">
+    <div class="sec-head"><h2>👨‍👩‍👧 带娃家庭</h2><p>出门、宅家、寒假怎么轮着来</p></div>
     <a class="card" href="liuwa/">
       <span class="tag">出门 · 大温</span><h2>本周去哪溜娃 🗺️</h2>
       <div class="when">天晴了、娃在家待不住了，就打开它</div>
@@ -117,6 +122,7 @@
   </section>
 
   <section class="panel" id="french">
+    <div class="sec-head"><h2>🇫🇷 学法语</h2><p>大朋友跟着课本学，点哪读哪</p></div>
     <a class="card" href="edito/">
       <span class="tag">大朋友 · 点读</span><h2>Édito 法语点读 📖</h2>
       <div class="when">跟着课本学，点哪读哪</div>
@@ -131,16 +137,10 @@
       <ul><li>配合 Édito 的互动课件：答题、讲解、师生分流，答案点击才显示</li>
       <li>目前在课堂里用，还没单独开放</li></ul>
     </div>
-    <a class="card" href="kids-french/">
-      <span class="tag">家长 · 带娃学</span><h2>儿童法语（家长版入口）👨‍👧</h2>
-      <div class="when">想带娃一起学法语的家长看这里</div>
-      <ul><li>闪卡、点读绘本、法语歌，和涂色卡同一批词</li>
-      <li>打开先注册登录</li></ul>
-      <div class="go">看详情 →</div>
-    </a>
   </section>
 
   <section class="panel" id="save">
+    <div class="sec-head"><h2>🧺 省钱过日子</h2><p>买菜之前先查价，管冰箱、少浪费</p></div>
     <a class="card" href="smartflyer/">
       <span class="tag">买菜 · 比价</span><h2>囤了没 · SmartFlyer 🧺</h2>
       <div class="when">买菜之前，先查一下这周哪家在卖什么价</div>
@@ -164,6 +164,7 @@
   </section>
 
   <section class="panel" id="record">
+    <div class="sec-head"><h2>🗂️ 记录与关注</h2><p>只记录事实与来源</p></div>
     <a class="card" href="https://jacky-liang-canada.vercel.app/#overview">
       <span class="tag">公共记录 · 每日更新</span><h2>加拿大官员对梁杰财发言汇总 🗂️</h2>
       <div class="when">只记录事实与来源</div>
@@ -177,18 +178,6 @@
 
   <footer>实验室里还有一堆自用小工具，就不一一列了。<br>产品都是自己先用着，慢慢改。</footer>
 </div>
-<script>
-document.querySelectorAll('.tab').forEach(function(t){
-  t.addEventListener('click',function(){
-    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
-    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});
-    t.classList.add('on');
-    document.getElementById(t.dataset.p).classList.add('on');
-    window.scrollTo(0,0);
-  });
-});
-var h=location.hash.replace('#','');
-if(['kids','french','save','record'].indexOf(h)>=0){document.querySelector('[data-p="'+h+'"]').click();}
-</script>
+
 </body>
 </html>
